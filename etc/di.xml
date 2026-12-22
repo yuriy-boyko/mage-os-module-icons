@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <!--
+        The icon sets. The name of an icon is "<prefix>/<file>" ("lucide/heart"); the prefix is the item name when it
+        is left out. "paths" are looked up in the storefront theme, the first file found is used; a path of a module
+        that is disabled is skipped. "folder" is a plain folder of a module, used last. "tags" are the search words.
+    -->
+    <type name="MageOS\Icons\Model\IconSets">
+        <arguments>
+            <argument name="sets" xsi:type="array">
+                <item name="lucide" xsi:type="array">
+                    <item name="label" xsi:type="string">Lucide</item>
+                    <item name="sortOrder" xsi:type="number">10</item>
+                    <item name="paths" xsi:type="array">
+                        <item name="own" xsi:type="string">MageOS_Icons::svg/lucide</item>
+                        <item name="theme" xsi:type="string">svg/lucide</item>
+                    </item>
+                    <item name="folder" xsi:type="string">MageOS_Icons::icons/lucide</item>
+                    <item name="tags" xsi:type="string">MageOS_Icons::etc/icon-tags/lucide.json</item>
+                </item>
+                <!-- web/svg of the theme: every icon that belongs to no other set -->
+                <item name="theme" xsi:type="array">
+                    <item name="label" xsi:type="string">Theme</item>
+                    <item name="sortOrder" xsi:type="number">40</item>
+                    <item name="prefix" xsi:type="string"/>
+                    <item name="paths" xsi:type="array">
+                        <item name="own" xsi:type="string">MageOS_Icons::svg</item>
+                        <item name="theme" xsi:type="string">svg</item>
+                    </item>
+                </item>
+            </argument>
+        </arguments>
+    </type>
+</config>

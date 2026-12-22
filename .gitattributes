@@ -1,0 +1,4 @@
+/.github export-ignore
+/dev export-ignore
+/docs export-ignore
+icons/lucide/*.svg -diff linguist-vendored
