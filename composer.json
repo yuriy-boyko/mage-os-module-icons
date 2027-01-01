@@ -3,8 +3,7 @@
     "description": "Lucide icons and the SVG icons of the theme as inline SVG, for every storefront theme",
     "type": "magento2-module",
     "license": [
-        "MIT",
-        "ISC"
+        "MIT"
     ],
     "require": {
         "php": "~8.2.0 || ~8.3.0 || ~8.4.0 || ~8.5.0",
