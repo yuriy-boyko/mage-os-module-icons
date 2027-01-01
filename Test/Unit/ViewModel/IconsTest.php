@@ -29,6 +29,9 @@ class IconsTest extends TestCase
             'child/web/svg/ids.svg' => '<svg ' . self::NS . ' xmlns:xlink="http://www.w3.org/1999/xlink" fill="#abc">'
                 . '<g id="a"/>'
                 . '<path fill="url(#a)" stroke="#abc" d="M0"/><use xlink:href="#a"/></svg>',
+            'child/web/svg/words.svg' => '<svg ' . self::NS . ' aria-label="Buy a gift" aria-labelledby="t a">'
+                . '<title id="t">Gift</title><g id="a"/><path id="fff" fill="#fff" stroke="#fff" d="M0"/>'
+                . '<path id="x:y" style="fill: url(\'#fff\'); stroke: #fff" mask="URL( #x:y )" d="M0"/></svg>',
             'child/web/svg/bad.svg' => '<svg ' . self::NS . ' onload="alert(1)"/>',
         ]);
     }
@@ -77,6 +80,18 @@ class IconsTest extends TestCase
         $this->assertStringContainsString('xlink:href="#a-aaaaaaaa"', $first);
         $this->assertSame(2, substr_count($first, '"#abc"'), 'a colour is not an id');
         $this->assertStringContainsString('id="a-bbbbbbbb"', $icons->renderHtml('ids'));
+    }
+
+    public function testColoursAndWordsThatEqualAnIdAreKept(): void
+    {
+        $html = $this->createIcons()->renderHtml('words');
+
+        $this->assertStringContainsString('<path id="fff-aaaaaaaa" fill="#fff" stroke="#fff"', $html);
+        // printed with escapeHtmlAttr
+        $this->assertStringContainsString('aria-label="Buy a gift"', html_entity_decode($html));
+        $this->assertStringContainsString('aria-labelledby="t-aaaaaaaa a-aaaaaaaa"', html_entity_decode($html));
+        $this->assertStringContainsString("fill: url('#fff-aaaaaaaa'); stroke: #fff", html_entity_decode($html));
+        $this->assertStringContainsString('mask="URL( #x:y-aaaaaaaa )"', $html);
     }
 
     public function testPrintsNothingInsteadOfFailing(): void

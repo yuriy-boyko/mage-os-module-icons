@@ -18,6 +18,14 @@ use Magento\Framework\View\Element\Block\ArgumentInterface;
 class Icons implements ArgumentInterface
 {
     /**
+     * The aria attributes that hold ids; the others are text or a state
+     */
+    private const ARIA_IDS = [
+        'aria-labelledby', 'aria-describedby', 'aria-controls', 'aria-owns', 'aria-flowto', 'aria-details',
+        'aria-activedescendant', 'aria-errormessage',
+    ];
+
+    /**
      * @param IconLocator $locator
      * @param IconReader $reader
      * @param StorefrontThemes $themes
@@ -112,7 +120,8 @@ class Icons implements ArgumentInterface
     /**
      * Gives the ids in an SVG (gradients, masks) an end of their own: the same id twice breaks the second icon.
      *
-     * Random and not a counter, because blocks are cached on their own.
+     * Random and not a counter, because blocks are cached on their own. References are only looked for where SVG has
+     * them: a colour like "#fff" or a word of an "aria-label" can equal an id.
      *
      * @param DOMDocument $svg
      * @return void
@@ -134,13 +143,19 @@ class Icons implements ArgumentInterface
             => isset($ids[$match[2]]) ? $match[1] . $match[2] . $end : $match[0];
         foreach ($elements as $element) {
             foreach (iterator_to_array($element->attributes) as $attribute) {
+                $name = $attribute->nodeName;
                 $value = (string)$attribute->nodeValue;
+                $pattern = match (true) {
+                    in_array($name, ['href', 'xlink:href'], true) => '/^(#)(.+)$/D',
+                    in_array($name, self::ARIA_IDS, true) => '/()(\S+)/',
+                    str_starts_with($name, 'aria-') => null,
+                    // fill="url(#id)", style="fill: url('#id')"
+                    default => '/(url\(\s*["\']?#)([^"\')\s]+)/i',
+                };
                 $new = match (true) {
-                    $attribute->nodeName === 'id' => $value . $end,
-                    str_starts_with($attribute->nodeName, 'aria-') =>
-                        (string)preg_replace_callback('/()([^\s]+)/', $rename, $value),
-                    // href="#id", url(#id), url("#id")
-                    default => (string)preg_replace_callback('/(^#|url\(\s*["\']?#)([\w.-]+)/', $rename, $value),
+                    $name === 'id' => $value . $end,
+                    $pattern === null => $value,
+                    default => (string)preg_replace_callback($pattern, $rename, $value),
                 };
                 if ($new !== $value) {
                     $element->setAttributeNS($attribute->namespaceURI, $attribute->nodeName, $new);
