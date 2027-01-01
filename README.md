@@ -128,7 +128,8 @@ Working on the code, also with an AI agent: read [AGENTS.md](AGENTS.md) first. S
 
 - `python3 -I dev/update-lucide.py 0.563.0 1.95.0` writes the Lucide files and their search words: the icons of the first version,
   plus the newer words of the second one.
-- Tests: `vendor/bin/phpunit -c dev/tests/unit/phpunit.xml.dist <module>/Test/Unit`
+- Unit tests: `vendor/bin/phpunit -c dev/tests/unit/phpunit.xml.dist <module>/Test/Unit`
+- Integration tests are in `Test/Integration`, for Magento's integration test framework
 
 ## Licence
 
