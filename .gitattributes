@@ -1,4 +1,5 @@
 /.github export-ignore
 /dev export-ignore
 /docs export-ignore
+/.mage-os-standards.json export-ignore
 icons/lucide/*.svg -diff linguist-vendored

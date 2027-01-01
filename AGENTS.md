@@ -52,6 +52,9 @@ All three have to pass without warnings. In a store the unit tests run with
 `vendor/bin/phpunit -c dev/tests/unit/phpunit.xml.dist <module>/Test/Unit`. Don't leave the `vendor` folder of the module inside a store:
 `setup:di:compile` would scan it.
 
+`Test/Integration` needs Magento's integration test framework (`dev/tests/integration`). Its themes are in `_files/design`. GitHub Actions runs
+everything on the supported Magento and Mage-OS versions (`.github/workflows/ci.yml`).
+
 ## Conventions
 
 - PHP 8.2 to 8.5, `declare(strict_types=1)`, Magento2 coding standard with lines of up to 120 characters, PHPStan level 8.
