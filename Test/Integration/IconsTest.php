@@ -29,9 +29,9 @@ class IconsTest extends TestCase
     private const PARENT = 'MageOSIconsTest/parent';
 
     /**
-     * @var ThemeInterface
+     * @var ThemeInterface|null Magento 2.4.7 sets the properties of a test to null after it
      */
-    private ThemeInterface $theme;
+    private ?ThemeInterface $theme = null;
 
     /**
      * Makes the child theme the theme of the shop
